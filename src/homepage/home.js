@@ -1,17 +1,16 @@
 import { Outlet } from 'react-router-dom';
 
-import FirstNavbar from './FirstNavbar';
-import SecNavbar from './secondnavbar-home';
+import AppControlBar from './AppControlBar';
+import FeatureNavbar from './FeatureNavbar';
 export default function Home() {
 
 
   return (
     <div>
-      {/* better naming or use one Navbar */}
-      <FirstNavbar />
-      <SecNavbar />
+      <AppControlBar/>
+      <FeatureNavbar />
       <Outlet />
-      {/* secnavbar will be present and the nested will be displayed here */}
+      {/* the nested will be displayed here */}
 
     </div>
   );

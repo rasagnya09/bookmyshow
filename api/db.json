@@ -167,7 +167,7 @@
       "location": "hyderabad",
       "date": "2025-09-12",
       "time": "08:30 PM",
-      "availableTickets": 152,
+      "availableTickets": 150,
       "poster": "https://assets-in.bmscdn.com/discovery-catalog/events/tr:w-400,h-600,bg-CCCCCC:w-400.0,h-660.0,cm-pad_resize,bg-000000,fo-top:l-text,ie-U2F0LCAxMSBPY3Q%3D,fs-29,co-FFFFFF,ly-612,lx-24,pa-8_0_0_0,l-end:l-text,ie-UFJPTU9URUQ%3D,co-FFFFFF,bg-DC354B,ff-Roboto,fs-20,lx-N16,ly-12,lfo-top_right,pa-12_14_12_14,r-6,l-end/et00446350-ehrrshdkdw-portrait.jpg",
       "description": "An electrifying rock concert with top local bands."
     },
@@ -191,7 +191,7 @@
       "location": "hyderabad",
       "date": "2025-09-22",
       "time": "10:00 AM",
-      "availableTickets": 60,
+      "availableTickets": 59,
       "poster": "https://assets-in.bmscdn.com/discovery-catalog/events/tr:w-400,h-600,bg-CCCCCC:w-400.0,h-660.0,cm-pad_resize,bg-000000,fo-top:l-text,ie-U3VuLCAzMSBBdWc%3D,fs-29,co-FFFFFF,ly-612,lx-24,pa-8_0_0_0,l-end/et00442594-ncympafyqa-portrait.jpg",
       "description": "Learn the basics of DSLR photography in a 3-hour workshop."
     },
@@ -251,7 +251,7 @@
       "location": "mumbai",
       "date": "2025-10-15",
       "time": "08:00 PM",
-      "availableTickets": 160,
+      "availableTickets": 146,
       "poster": "https://assets-in.bmscdn.com/discovery-catalog/events/tr:w-400,h-600,bg-CCCCCC:w-400.0,h-660.0,cm-pad_resize,bg-000000,fo-top:l-text,ie-U3VuLCA3IERlYw%3D%3D,fs-29,co-FFFFFF,ly-612,lx-24,pa-8_0_0_0,l-end/et00454812-fgjpmcrpad-portrait.jpg",
       "description": "Smooth jazz under the stars at Marine Drive."
     },
@@ -359,7 +359,7 @@
       "location": "bengaluru",
       "date": "2025-11-29",
       "time": "08:00 PM",
-      "availableTickets": 170,
+      "availableTickets": 165,
       "poster": "https://assets-in.bmscdn.com/discovery-catalog/events/tr:w-400,h-600,bg-CCCCCC:w-400.0,h-660.0,cm-pad_resize,bg-000000,fo-top:l-text,ie-U2F0LCAzMCBBdWcgb253YXJkcw%3D%3D,fs-29,co-FFFFFF,ly-612,lx-24,pa-8_0_0_0,l-end/et00445018-vwumclkchb-portrait.jpg",
       "description": "Fresh tunes from India’s rising indie stars."
     },
@@ -407,7 +407,7 @@
       "location": "hyderabad",
       "date": "2025-09-07",
       "time": "13:00",
-      "availableTickets": 100,
+      "availableTickets": 97,
       "poster": "https://assets-in.bmscdn.com/discovery-catalog/events/tr:w-400,h-600,bg-CCCCCC:w-400.0,h-660.0,cm-pad_resize,bg-000000,fo-top:l-text,ie-U3VuLCA3IFNlcA%3D%3D,fs-29,co-FFFFFF,ly-612,lx-24,pa-8_0_0_0,l-end/et00453377-jqxdsztrcn-portrait.jpg",
       "description": "Step into the art of fragrance creation at our Perfume making workshop, Guided by an expert perfumer, you’ll learn how scents are composed, how top, middle, and base notes work together, and how to blend them into a signature fragrance that’s uniquely yours. Join us for this hands-on session- All materials and refreshments will be provided — just bring your curiosity and love for fine scents."
     },
@@ -458,6 +458,18 @@
       "availableTickets": 500,
       "poster": "https://assets-in.bmscdn.com/discovery-catalog/events/tr:w-400,h-600,bg-CCCCCC:w-400.0,h-660.0,cm-pad_resize,bg-000000,fo-top:l-text,ie-U2F0LCAxMyBEZWM%3D,fs-29,co-FFFFFF,ly-612,lx-24,pa-8_0_0_0,l-end/et00456629-hyjtzckkyj-portrait.jpg",
       "description": "Come experience the love of music"
+    },
+    {
+      "id": "4b8b",
+      "managedBy": "sITuDM6Q3OaF5ygGKWFnJ49oUXf1",
+      "type": "Workshoppppp",
+      "title": "Workshop",
+      "location": "bengaluru",
+      "date": "2025-12-12",
+      "time": "10:00",
+      "availableTickets": 1000,
+      "poster": "https://assets-in.bmscdn.com/discovery-catalog/events/tr:w-400,h-600,bg-CCCCCC:w-400.0,h-660.0,cm-pad_resize,bg-000000,fo-top:l-text,ie-U2F0LCA0IE9jdA%3D%3D,fs-29,co-FFFFFF,ly-612,lx-24,pa-8_0_0_0,l-end/et00460950-zjxzddeuwk-portrait.jpg",
+      "description": "dance"
     }
   ],
   "bookings": [
@@ -954,6 +966,344 @@
       "seats": 1,
       "location": "Hyderabad",
       "booking_time": "2025-09-02T12:19:10.804Z"
+    },
+    {
+      "id": "52ca",
+      "user_id": "6CxcUPw8L8QYZBwe2bEdxzkBT3G3",
+      "type": "movie",
+      "movie_id": "m3",
+      "movie_name": "Param Sundari",
+      "theatre_id": "t1",
+      "theatre_name": "PVR Cinemas (hyd)",
+      "show_time": "9:00AM",
+      "seats": [
+        "R5C6"
+      ],
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T06:27:31.426Z"
+    },
+    {
+      "id": "3655",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "movie",
+      "movie_id": "m1",
+      "movie_name": "Salaar",
+      "theatre_id": "t2",
+      "theatre_name": "AMB Cinemas",
+      "show_time": "9:00AM",
+      "seats": [
+        "R8C6"
+      ],
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T06:37:35.473Z"
+    },
+    {
+      "id": "8554",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "event",
+      "event_id": "e9",
+      "event_title": "Mumbai Jazz Night",
+      "event_type": "concert",
+      "time": "08:00 PM",
+      "seats": 2,
+      "location": "Mumbai",
+      "booking_time": "2025-09-03T08:45:36.553Z"
+    },
+    {
+      "id": "7c48",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "event",
+      "event_id": "e9",
+      "event_title": "Mumbai Jazz Night",
+      "event_type": "concert",
+      "time": "08:00 PM",
+      "seats": 3,
+      "location": "Mumbai",
+      "booking_time": "2025-09-03T08:50:33.776Z"
+    },
+    {
+      "id": "e09b",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "event",
+      "event_id": "e9",
+      "event_title": "Mumbai Jazz Night",
+      "event_type": "concert",
+      "time": "08:00 PM",
+      "seats": 2,
+      "location": "Mumbai",
+      "booking_time": "2025-09-03T16:29:37.624Z"
+    },
+    {
+      "id": "a307",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "event",
+      "event_id": "e9",
+      "event_title": "Mumbai Jazz Night",
+      "event_type": "concert",
+      "time": "08:00 PM",
+      "seats": 1,
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T16:30:04.577Z"
+    },
+    {
+      "id": "9b5e",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "event",
+      "event_id": "e9",
+      "event_title": "Mumbai Jazz Night",
+      "event_type": "concert",
+      "time": "08:00 PM",
+      "seats": 1,
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T16:30:07.177Z"
+    },
+    {
+      "id": "5347",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "event",
+      "event_id": "e9",
+      "event_title": "Mumbai Jazz Night",
+      "event_type": "concert",
+      "time": "08:00 PM",
+      "seats": 1,
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T16:30:11.340Z"
+    },
+    {
+      "id": "92fa",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "event",
+      "event_id": "e9",
+      "event_title": "Mumbai Jazz Night",
+      "event_type": "concert",
+      "time": "08:00 PM",
+      "seats": 1,
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T16:30:17.469Z"
+    },
+    {
+      "id": "af4a",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "event",
+      "event_id": "e2",
+      "event_title": "Rock Night Hyderabad",
+      "event_type": "concert",
+      "time": "08:30 PM",
+      "seats": 1,
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T17:17:01.785Z"
+    },
+    {
+      "id": "0bdf",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "event",
+      "event_id": "e2",
+      "event_title": "Rock Night Hyderabad",
+      "event_type": "concert",
+      "time": "08:30 PM",
+      "seats": 1,
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T17:17:20.100Z"
+    },
+    {
+      "id": "635b",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "movie",
+      "movie_id": "m1",
+      "movie_name": "Salaar",
+      "theatre_id": "t4",
+      "theatre_name": "Prasads IMAX",
+      "show_time": "3:00PM",
+      "seats": [
+        "R1C1"
+      ],
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T19:14:22.211Z"
+    },
+    {
+      "id": "3ba0",
+      "user_id": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "type": "movie",
+      "movie_id": "m2",
+      "movie_name": "Mahavatar Narsimha",
+      "theatre_id": "t11",
+      "theatre_name": "GPR Cinemas",
+      "show_date": "06 Sept 2025",
+      "show_time": "9:00AM",
+      "seats": [
+        "R2C1"
+      ],
+      "location": "Chennai",
+      "booking_time": "2025-09-03T19:15:28.561Z"
+    },
+    {
+      "id": "5df0",
+      "user_id": "ag9tHSDHHJVWDeErRStNNDdoUgr2",
+      "type": "movie",
+      "movie_id": "m1",
+      "movie_name": "Salaar",
+      "theatre_id": "t22",
+      "theatre_name": "PVR Orion Mall",
+      "show_time": "12:00PM",
+      "seats": [
+        "R1C1"
+      ],
+      "location": "Bengaluru",
+      "booking_time": "2025-09-03T19:19:54.585Z"
+    },
+    {
+      "id": "2d52",
+      "user_id": "ag9tHSDHHJVWDeErRStNNDdoUgr2",
+      "type": "event",
+      "event_id": "e18",
+      "event_title": "Indie Vibes",
+      "event_type": "music",
+      "time": "08:00 PM",
+      "seats": 5,
+      "location": "Bengaluru",
+      "booking_time": "2025-09-03T19:21:12.378Z"
+    },
+    {
+      "id": "d580",
+      "user_id": "ag9tHSDHHJVWDeErRStNNDdoUgr2",
+      "type": "movie",
+      "movie_id": "m2",
+      "movie_name": "Mahavatar Narsimha",
+      "theatre_id": "t22",
+      "theatre_name": "PVR Orion Mall",
+      "show_time": "9:00AM",
+      "seats": [
+        "R1C1"
+      ],
+      "location": "Bengaluru",
+      "booking_time": "2025-09-03T19:30:37.945Z"
+    },
+    {
+      "id": "134f",
+      "user_id": "ag9tHSDHHJVWDeErRStNNDdoUgr2",
+      "type": "event",
+      "event_id": "49df",
+      "event_title": "Perfume Making Workshop at ZIndagi",
+      "event_type": "Workshop",
+      "time": "13:00",
+      "seats": 3,
+      "location": "Hyderabad",
+      "booking_time": "2025-09-03T19:37:34.565Z"
+    },
+    {
+      "id": "cf73",
+      "user_id": "yGq0SAZw9LTNz6ezZJrwRVMlc783",
+      "type": "movie",
+      "movie_id": "m10",
+      "movie_name": "Rockstar",
+      "theatre_id": "t1",
+      "theatre_name": "PVR Cinemas (hyd)",
+      "show_time": "3:00PM",
+      "seats": [
+        "R14C1",
+        "R1C1",
+        "R14C20",
+        "R1C20",
+        "R7C10",
+        "R7C11",
+        "R8C11",
+        "R8C10"
+      ],
+      "location": "Bengaluru",
+      "booking_time": "2025-09-08T10:58:55.457Z"
+    },
+    {
+      "id": "57c4",
+      "user_id": "SlhhN9QIJ9c3LnvtiVu3q2jrvwQ2",
+      "type": "event",
+      "event_id": "e4",
+      "event_title": "Photography Basics",
+      "event_type": "workshop",
+      "time": "10:00 AM",
+      "seats": 1,
+      "location": "Hyderabad",
+      "booking_time": "2025-09-08T11:16:09.794Z"
+    },
+    {
+      "id": "2e6b",
+      "user_id": "epvhAYiERXhCiF06No9RD04dbUs1",
+      "type": "movie",
+      "movie_id": "m1",
+      "movie_name": "Salaar",
+      "theatre_id": "t1",
+      "theatre_name": "PVR Cinemas (hyd)",
+      "show_time": "9:00AM",
+      "seats": [
+        "R5C8"
+      ],
+      "location": "Hyderabad",
+      "booking_time": "2025-09-15T06:43:33.460Z"
+    },
+    {
+      "id": "7c4c",
+      "user_id": "vGv2mKFVwSXu10Q9JNEjlLmARVD3",
+      "type": "movie",
+      "movie_id": "m3",
+      "movie_name": "Param Sundari",
+      "theatre_id": "t1",
+      "theatre_name": "PVR Cinemas (hyd)",
+      "show_date": "16 Sept 2025",
+      "show_time": "9:00AM",
+      "seats": [
+        "R6C6"
+      ],
+      "location": "Hyderabad",
+      "booking_time": "2025-09-15T06:44:45.704Z"
+    },
+    {
+      "id": "909e",
+      "user_id": "6CxcUPw8L8QYZBwe2bEdxzkBT3G3",
+      "type": "movie",
+      "movie_id": "m2",
+      "movie_name": "Mahavatar Narsimha",
+      "theatre_id": "t11",
+      "theatre_name": "GPR Cinemas",
+      "show_time": "12:00PM",
+      "seats": [
+        "R4C5",
+        "R4C6"
+      ],
+      "location": "Chennai",
+      "booking_time": "2025-09-15T06:46:24.014Z"
+    },
+    {
+      "id": "f2fa",
+      "user_id": "sITuDM6Q3OaF5ygGKWFnJ49oUXf1",
+      "type": "movie",
+      "movie_id": "m1",
+      "movie_name": "Salaar",
+      "theatre_id": "t22",
+      "theatre_name": "PVR Orion Mall",
+      "show_date": "22 Sept 2025",
+      "show_time": "9:00AM",
+      "seats": [
+        "R1C1",
+        "R1C2"
+      ],
+      "location": "Bengaluru",
+      "booking_time": "2025-09-22T16:38:52.276Z"
+    },
+    {
+      "id": "54d6",
+      "user_id": "sITuDM6Q3OaF5ygGKWFnJ49oUXf1",
+      "type": "movie",
+      "movie_id": "m2",
+      "movie_name": "Mahavatar Narsimha",
+      "theatre_id": "t22",
+      "theatre_name": "PVR Orion Mall",
+      "show_date": "23 Sept 2025",
+      "show_time": "6:00PM",
+      "seats": [
+        "R1C1",
+        "R1C2"
+      ],
+      "location": "Bengaluru",
+      "booking_time": "2025-09-22T16:43:26.480Z"
     }
   ],
   "theatres": [
@@ -2105,6 +2455,54 @@
       "review-description": "good",
       "userName": "ravi",
       "movieId": "m8"
+    },
+    {
+      "id": "1794",
+      "userId": "6CxcUPw8L8QYZBwe2bEdxzkBT3G3",
+      "rating": 9,
+      "review-description": "good",
+      "userName": "ravi",
+      "movieId": "m3"
+    },
+    {
+      "id": "e815",
+      "userId": "6CxcUPw8L8QYZBwe2bEdxzkBT3G3",
+      "rating": 9,
+      "review-description": "good rom-com same like two states",
+      "userName": "ravi",
+      "movieId": "m3"
+    },
+    {
+      "id": "c9b2",
+      "userId": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "rating": 6.5,
+      "review-description": "Okayish",
+      "userName": "rohith",
+      "movieId": "m1"
+    },
+    {
+      "id": "e8aa",
+      "userId": "l7wYQ1TkolfrW53o9TEZlftjYc73",
+      "rating": 9,
+      "review-description": "great",
+      "userName": "rohith",
+      "movieId": "m2"
+    },
+    {
+      "id": "99fc",
+      "userId": "ag9tHSDHHJVWDeErRStNNDdoUgr2",
+      "rating": 9.5,
+      "review-description": "loved",
+      "userName": "sathwika",
+      "movieId": "m1"
+    },
+    {
+      "id": "cb28",
+      "userId": "yGq0SAZw9LTNz6ezZJrwRVMlc783",
+      "rating": 6,
+      "review-description": "wwww",
+      "userName": "vinay",
+      "movieId": "m10"
     }
   ]
 }

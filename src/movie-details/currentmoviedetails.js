@@ -1,5 +1,4 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import { MovieContext } from '../globalcontext/MovieContextComponent.js';
 import { toast } from "react-toastify";
 import './theatres.css';
 import GenerateCurrentDates from "./generatedates.js";
@@ -7,60 +6,64 @@ import TheatresList from "./theatreslist.js";
 import { useParams } from "react-router-dom";
 import { AuthContext } from "../authentication/authcontext.js";
 import ViewReviews from "./viewreviews.js";
-import ReviewPopup from "./reviewform-dialog.js";
+import AddReviewPopup from "./addReviewpopup.js";
 import Rating from "./rating.js";
+import { useQuery } from "@tanstack/react-query";
 
-// rename as Movie-Details
-export default function Theatres() {
+export default function MovieDetails() {
+
     const { movieId } = useParams();
+
     const theatreRef = useRef(null);
-    const { currentMovie } = useContext(MovieContext);
     const { user } = useContext(AuthContext);
 
     const [viewReviews, setViewReviews] = useState(false);
-    const [viewReviewForm, setViewReviewForm] = useState(false);
+    const [addReview, setAddReview] = useState(false);
+
     const [isReviewSubmitted, setIsReviewSubmitted] = useState(false);
-    const [updatedReviewsData,setUpdatedReviewsData]=useState([]);
+    const [reviewsData, setReviewsData] = useState([]);
+
 
     const fetchRatingData = async () => {
         try {
             const res = await fetch(`http://localhost:5001/reviews/?movieId=${movieId}`);
             const ReviewsData = await res.json();
-            setUpdatedReviewsData(ReviewsData);
+            setReviewsData(ReviewsData);
         } catch (error) {
             console.error(error);
         }
     }
 
-    useEffect( () => {
-       fetchRatingData();
-    }, [isReviewSubmitted, movieId]);
+    useEffect(() => {
+        fetchRatingData();
+    }, [isReviewSubmitted]);
 
     const handleViewReviewButton = () => {
         setViewReviews(true);
     };
+    const handleCloseReviewsDialog = () => {
+        setViewReviews(false);
+    };
 
-    const handleReviewFormButton = async () => {
+    const handleAddReviewButton = async () => {
         try {
             if (!user) {
                 toast.error("You should login to add a review");
                 return;
             }
-            //add better names for response saying what it contains
-            const res = await fetch(`http://localhost:5001/bookings/?movie_id=${currentMovie.id}&user_id=${user.uid}`);
-            const data = await res.json(); //checking if user saw movie
-            //console.log(data);
-            const reviewRes = await fetch(`http://localhost:5001/reviews/?movieId=${currentMovie.id}&userId=${user.uid}`)
-            const reviewData = await reviewRes.json(); //checking if user already added review
-            //console.log(reviewData);
 
-            if (reviewData.length > 0) {
+            const userBookingHistoryResponse = await fetch(`http://localhost:5001/bookings/?type=movie&movie_id=${movieId}&user_id=${user.uid}`);
+            const userBookingHistory = await userBookingHistoryResponse.json(); //checking if user saw movie
+            console.log(userBookingHistory);
+            const userReviewHistoryResponse = await fetch(`http://localhost:5001/reviews/?movieId=${movieId}&userId=${user.uid}`)
+            const userReviewHistory = await userReviewHistoryResponse.json(); //checking if user already added review
+
+            if (userReviewHistory.length > 0) {
                 toast.error("You already added a review for this movie");
             }
             else {
-                if (data.length > 0) {
-                    //if the particular user has booked and saw the movie
-                    setViewReviewForm(true);
+                if (userBookingHistory.length > 0) {
+                    setAddReview(true);
                 } else {
                     toast.error("You must book tickets before adding a review");
                 }
@@ -71,66 +74,74 @@ export default function Theatres() {
             toast.error("Failed to check eligibility");
         }
     };
-
-    const handleCloseReviewsDialog = () => {
-        setViewReviews(false);
-    };
-
     const handleCancel = () => {
-        setViewReviewForm(false);
+        setAddReview(false);
     }
 
 
+
+    const { isPending, error, data: currentMovieDetails } = useQuery({
+        queryKey: ['movieDetails', movieId],
+        queryFn: async () => {
+            const currMovieResponse = await fetch(`http://localhost:5001/movies?id=${movieId}`);
+            const currMovieResponse_json = await currMovieResponse.json();
+
+            return currMovieResponse_json[0];
+        }
+    });
+    if (isPending) return <p>Loading...</p>;
+    if (error) return <p>Error: {error.message}</p>;
+
     return (
         <div>
-            {currentMovie ? (
+            {currentMovieDetails ? (
                 <>
                     <div className="movie-page">
 
                         <div className="movie-banner-space" >
-                            <div className="movie-banner" style={{ backgroundImage: `url(${currentMovie["background-img"]})` }}></div>
+                            <div className="movie-banner" style={{ backgroundImage: `url(${currentMovieDetails["background-img"]})` }}></div>
                             <div className="movie-banner-content">
                                 <div className="poster-box">
-                                    <img src={currentMovie.poster}
-                                        alt={currentMovie.title}
+                                    <img src={currentMovieDetails.poster}
+                                        alt={currentMovieDetails.title}
                                         className="movie-poster" />
                                     <p style={{ textAlign: "center" }}>in cinemas</p>
                                 </div>
                                 <div className="movie-info">
-                                    <h1 className="movie-title">{currentMovie.title}</h1>
-                                    <Rating movieId={currentMovie.id} latestReviewData={updatedReviewsData} />
+                                    <h1 className="movie-title">{currentMovieDetails.title}</h1>
+                                    <Rating movieId={currentMovieDetails.id} latestReviewData={reviewsData} />
                                     <div className="movie-languages">
                                         <span className="lang-tag">
-                                            {currentMovie.language}
+                                            {currentMovieDetails.language}
                                         </span>
                                     </div>
-                                    <p className="movie-genre">{currentMovie.genre}</p>
+                                    <p className="movie-genre">{currentMovieDetails.genre}</p>
                                     <div className="buttons">
                                         <button className="book-btn" onClick={() => theatreRef.current?.scrollIntoView({ behavior: 'smooth' })}>Book tickets</button>
-                                        <button className="review-btn" onClick={handleReviewFormButton}>Add a review</button>
+                                        <button className="review-btn" onClick={handleAddReviewButton}>Add a review</button>
                                         <button className="view-reviews-btn" onClick={handleViewReviewButton}>View reviews</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {viewReviewForm &&
-                            <ReviewPopup open={viewReviewForm}
-                                onClose={handleCancel}
-                                setViewReviewForm={setViewReviewForm}
+                        {addReview &&
+                            <AddReviewPopup open={addReview}
+                                handleCancel={handleCancel}
+                                setAddReview={setAddReview}
                                 setIsReviewSubmitted={setIsReviewSubmitted}
-                                currentMovie={currentMovie}
+                                movieId={movieId}
                             />
                         }
                         <ViewReviews
                             open={viewReviews}
                             onClose={handleCloseReviewsDialog}
-                            movieId={currentMovie?.id}
+                            movieId={movieId}
                         />
 
                         <div className="movie-description">
                             <h2>About the movie</h2>
-                            <p>{currentMovie.description}</p>
+                            <p>{currentMovieDetails.description}</p>
                         </div>
                     </div>
                 </>) : (
@@ -138,7 +149,7 @@ export default function Theatres() {
             )}
             <div ref={theatreRef}>
                 <GenerateCurrentDates />
-                <TheatresList />
+                <TheatresList movieId={movieId}/>
             </div>
 
         </div>

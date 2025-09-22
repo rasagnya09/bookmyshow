@@ -52,19 +52,19 @@ export default function Profile() {
             <div className="profile">
                 <div style={{ display: "flex", fontSize: "50px", gap: "30px" }}><CgProfile /> {user.displayName.toUpperCase()}</div>
                 <div>
-                    {movieData.map((movie, index) =>
+                    {movieData.slice().reverse().map((movie, index) =>
                     <div className="booking-box">
                         <p>Movie - {movie.movie_name}</p>
                         <p>Location - {movie.location}</p>
                         <p>Theatre - {movie.theatre_name}</p>
                         <p>Show on - {movie.show_date}</p>
                         <p>Show at - {movie.show_time}</p>
-                        <p>Seats booked - {movie.seats}</p>
+                        <p>Seats booked - {movie.seats.join(', ')}</p>
                     </div>
                 )}
                 </div>
                 <div>
-                {eventData.map((event, index) =>
+                {eventData.slice().reverse().map((event, index) =>
                     <div className="booking-box">
                         <p>Event title - {event.event_title}</p>
                         <p>Event type - {event.event_type}</p>
@@ -77,7 +77,7 @@ export default function Profile() {
                 <div>
                     <h3>Managed Events</h3>
                     {managedEventsData && managedEventsQuery.data.length > 0 ? (
-                        managedEventsData.map((managedEvent, index) =>
+                        managedEventsData.slice().reverse().map((managedEvent, index) =>
                             <div className="booking-box" key={index}>
                                 <p>Event title - {managedEvent.title}</p>
                                 <p>Event type - {managedEvent.type}</p>

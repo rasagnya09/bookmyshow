@@ -41,6 +41,7 @@ export default function ManageEvent() {
             setLoading(false);
         }
     };
+    const locations = ['Hyderabad', 'Bengaluru', 'Chennai', 'Kerala', 'Mumbai'];
 
     return (
         <div style={{ padding: "20px" }}>
@@ -53,11 +54,11 @@ export default function ManageEvent() {
 
                 <label className="label" htmlFor="location">Event location:</label>
                     <select id="location" name="location">
-                        <option>Hyderabad</option>
-                        <option>Bangalore</option>
-                        <option>Chennai</option>
-                        <option>Kerala</option>
-                        <option>Mumbai</option>
+                         {locations.map((location,index)=>(
+                    <option key={index} value={location}>
+                        {location}
+                    </option>
+                ))}
                     </select>
 
                 <label className="label" htmlFor="date" >Event Date:</label>
@@ -74,10 +75,12 @@ export default function ManageEvent() {
                
                 <label className="label" htmlFor="description">Description:</label>
                 <textarea className="textarea" id="description" name="description" placeholder="Write a short description based on the event"></textarea>
-               
+               {user &&
                 <button className="profile-submit-button" type="submit" disabled={loading}>
                     {loading?("Adding..."):("ADD")}
                 </button>
+} 
+
             </form>
         </div>
     );

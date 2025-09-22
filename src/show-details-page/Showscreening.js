@@ -1,17 +1,45 @@
 import ChairIcon from '@mui/icons-material/Chair';
-import { useState, useEffect} from 'react';
+import { useState, useEffect } from 'react';
 import './showscreening.css';
 import { useContext } from 'react';
 import { MovieContext } from '../globalcontext/MovieContextComponent';
 import { useParams } from "react-router-dom";
 import { auth } from '../authentication/firebase';
 import { toast } from 'react-toastify';
-
+import { useQuery } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 export default function Showscreening() {
+    const { movieId, theatreId, showId } = useParams();
+    const navigate = useNavigate();
+
+    const { movieIsPending, movieError, data: movie } = useQuery({
+        queryKey: ['movieDetails', movieId],
+        queryFn: async () => {
+            const currMovieResponse = await fetch(`http://localhost:5001/movies?id=${movieId}`);
+            const currMovieResponse_json = await currMovieResponse.json();
+
+            return currMovieResponse_json[0];
+        }
+    });
+
+    const { theatreIsPending, theatreError, data: theatre } = useQuery({
+        queryKey: ['theatreDetails', theatreId],
+        queryFn: async () => {
+            const currTheatreResponse = await fetch(`http://localhost:5001/theatres?theatre_id=${theatreId}`);
+            const currTheatreResponse_json = await currTheatreResponse.json();
+
+            return currTheatreResponse_json[0];
+        }
+    });
+
+    const selectedShow = Array.isArray(theatre?.shows)
+        ? theatre.shows.find(s => s.id.toString() === showId)
+        : null;
 
     const rows = 14, cols = 20;
-    const [selectedSeats, setSelectedSeats] = useState([]); 
-    const { currentDate, bookedSeats,setBookedSeats,currentMovie, currentShow, currentTheatre, selectedLocation} = useContext(MovieContext);
+    const [selectedSeats, setSelectedSeats] = useState([]);
+    const [bookedSeats, setBookedSeats] = useState([]);
+    const { currentDate, selectedLocation } = useContext(MovieContext);
 
     const generateSeatId = (row, col) => `R${row + 1}C${col + 1}`;
 
@@ -24,10 +52,10 @@ export default function Showscreening() {
                 [...prev, seatId] //toggling - adding 
         )
     }
-  useEffect(() => {
+    useEffect(() => {
         const fetchBookedSeats = async () => {
             try {
-                const res = await fetch(`http://localhost:5001/bookings?movie_id=${currentMovie.id}&theatre_id=${currentTheatre.theatre_id}&show_time=${currentShow.time}`);
+                const res = await fetch(`http://localhost:5001/bookings?movie_id=${movieId}&theatre_id=${theatreId}&show_time=${selectedShow.time}`);
                 const data = await res.json();
 
                 const seats = data.flatMap(b => b.seats);
@@ -37,26 +65,21 @@ export default function Showscreening() {
             }
         };
 
-        if (currentTheatre && currentShow) {
+        if (theatre && selectedShow) {
             fetchBookedSeats();
         }
-    }, [currentTheatre, currentShow, setBookedSeats]); //fetching the bookedtickets for every unmount so we will be able to see updated data
+    }, [theatre, selectedShow, setBookedSeats]); //fetching the bookedtickets for every unmount so we will be able to see updated data
 
     const bookSeats = async () => {
-        //you can just disable the button if no seat is selected
-        if (selectedSeats.length === 0) {
-            alert("Please select at least one seat to book.");
-            return;
-        }
         const bookingData = {
             user_id: auth.currentUser.uid,
-            type:"movie",
-            movie_id: currentMovie.id,
-            movie_name: currentMovie.title,
-            theatre_id: currentTheatre.theatre_id,
-            theatre_name: currentTheatre.name,
-            show_date:currentDate,
-            show_time: currentShow.time,
+            type: "movie",
+            movie_id: movie.id,
+            movie_name: movie.title,
+            theatre_id: theatre.theatre_id,
+            theatre_name: theatre.name,
+            show_date: currentDate,
+            show_time: selectedShow.time,
             seats: selectedSeats,
             location: selectedLocation,
             booking_time: new Date().toISOString()
@@ -74,7 +97,7 @@ export default function Showscreening() {
                 setBookedSeats(prev => [...prev, ...selectedSeats]);
                 toast.success(`Successfully booked seats: ${selectedSeats.join(", ")}`);
                 setSelectedSeats([]);
-                console.log(bookedSeats);
+                navigate("/profile");
             } else {
                 const errorData = await response.json();
                 console.error("Booking failed:", errorData);
@@ -85,6 +108,9 @@ export default function Showscreening() {
             alert("Server error occurred while booking.");
         }
     };
+    if (movieIsPending || theatreIsPending) return <p>Loading...</p>;
+    if (movieError) return <p>Error: {movieError.message}</p>;
+    if (theatreError) return <p>Error: {theatreError.message}</p>;
 
     return (
         <div className='seating-wrapper'>
@@ -102,7 +128,7 @@ export default function Showscreening() {
                                         <ChairIcon
                                             className={`seat-icon
                                                  ${isSelected ? "selected" : ""}
-                                                 ${isBooked ? "booked":""}`}
+                                                 ${isBooked ? "booked" : ""}`}
                                         />
                                     </td>
                                 );
@@ -113,8 +139,8 @@ export default function Showscreening() {
                 </tbody>
             </table>
             <div className="booking-controls">
-                <button className="book-button" onClick={bookSeats}>
-                    Book Selected Seats
+                <button className="book-button" onClick={bookSeats} disabled={selectedSeats.length === 0}>
+                    {selectedSeats.length === 0 ? "Select seats" : "Book seats"}
                 </button>
 
             </div>

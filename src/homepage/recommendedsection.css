@@ -1,0 +1,13 @@
+.whole-recommended-section{
+    margin:50px 50px;
+    margin-left:200px;
+}
+.rec-group {
+   /* display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr; */
+  display :flex;
+  flex-wrap: wrap;
+  gap:30px;
+}
+
+

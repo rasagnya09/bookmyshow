@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog, DialogTitle, DialogContent, DialogActions } from "@mui/material";
+import './viewreviews.css';
 
 export default function ViewReviews({ open, onClose, movieId }) {
     const [reviews, setReviews] = useState([]);
@@ -21,14 +22,14 @@ export default function ViewReviews({ open, onClose, movieId }) {
     }, [open, movieId]);
 
 
-    //Don't use inline css
+    
     return (
         <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
             <DialogTitle>Reviews</DialogTitle>
             <DialogContent dividers>
                 {reviews.length > 0 ? (
                     reviews.map((review, index) => (
-                        <div key={index} style={{ marginBottom: "1rem", borderBottom: "1px solid #ccc", paddingBottom: "0.5rem" }}>
+                        <div key={index} className="reviews-box" >
                             <strong>{review.userName}  {review["rating"]}/10</strong> 
             
                             <p>{review["review-description"]}</p>

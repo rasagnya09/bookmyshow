@@ -1,0 +1,9 @@
+movies
+evnts
+location
+users
+bookings - movie, event
+theatre 
+shows
+theatremovies(many-many)
+reviews - movieID(booking, user)

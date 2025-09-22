@@ -1,8 +1,6 @@
-import { auth } from "./firebase";
 import { Navigate } from "react-router-dom";
 import { AuthContext } from "./authcontext";
 import { useContext } from "react";
-import { toast } from "react-toastify";
 
 export default function ProtectedRoute({children}) {
    const { user, loading } = useContext(AuthContext);

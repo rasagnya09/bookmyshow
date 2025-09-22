@@ -6,11 +6,11 @@ import { MovieContext } from '../globalcontext/MovieContextComponent';
 
 export default function Events() {
 
-    const { currentEvent, setCurrentEvent, selectedLocation } = useContext(MovieContext);
+    const { selectedLocation } = useContext(MovieContext);
     const navigate = useNavigate();
 
     const { isPending, error, data } = useQuery({
-        queryKey: ['events', selectedLocation,currentEvent.availableTickets],
+        queryKey: ['events',selectedLocation],
         queryFn: async () => {
             const res = await fetch(`http://localhost:5001/events?location=${selectedLocation.toLowerCase()}`);
             return await res.json();
@@ -20,8 +20,7 @@ export default function Events() {
     if (isPending) return <p>Loading...</p>;
     if (error) return <p>Error: {error.message}</p>;
 
-    const handleBookingEvents = (event) => {
-        setCurrentEvent(event);
+    const handleEventDetailsButton = (event) => {
         navigate(`/events/${event.id}/details`);
     };
 
@@ -35,7 +34,7 @@ export default function Events() {
                         <h3 className='each-event-title'>{event.title}</h3>
                         <p className='each-event-language'>{event.location}</p>
 
-                        <button className="each-event-button" onClick={() => handleBookingEvents(event)}>View Details</button>
+                        <button className="each-event-button" onClick={() => handleEventDetailsButton(event)}>View Details</button>
 
                     </div>
                 ))}

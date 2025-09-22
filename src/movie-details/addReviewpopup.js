@@ -1,11 +1,11 @@
 import Slider from '@mui/material/Slider';
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import { Dialog, DialogTitle, DialogContent, DialogActions, TextField, Button } from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, DialogActions, TextField} from "@mui/material";
 import { toast } from "react-toastify";
 import { useContext, useState } from 'react';
 import { AuthContext } from '../authentication/authcontext';
-export default function ReviewPopup({ setViewReviewForm, open, onClose, currentMovie,setIsReviewSubmitted }) {
+export default function AddReviewPopUp({ setAddReview, open, handleCancel,setIsReviewSubmitted,movieId }) {
     const [rating, setRating] = useState();
     const { user } = useContext(AuthContext);
 
@@ -21,7 +21,7 @@ export default function ReviewPopup({ setViewReviewForm, open, onClose, currentM
             "rating": rating,
             "review-description": e.target.review.value,
             "userName": user.displayName,
-            "movieId": currentMovie.id,
+            "movieId": movieId,
         };
         try {
             const res = await fetch(`http://localhost:5001/reviews/`, {
@@ -41,12 +41,12 @@ export default function ReviewPopup({ setViewReviewForm, open, onClose, currentM
             console.error(error);
             toast.error("Failed to add review");
         } finally {
-            setViewReviewForm(false);
+            setAddReview(false);
         }
     }
 
     return (
-        <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
+        <Dialog open={open} handleCancel={handleCancel} fullWidth maxWidth="sm">
             <DialogTitle>Add Your Review</DialogTitle>
             <Box sx={{ width: 300, p: 3 }}>
                 <Typography variant="h6">Rate this movie</Typography>
@@ -74,7 +74,7 @@ export default function ReviewPopup({ setViewReviewForm, open, onClose, currentM
                 </DialogContent>
 
                 <DialogActions>
-                    <button className="cancel-button" type="button" onClick={onClose}>CANCEL </button>
+                    <button className="cancel-button" type="button" onClick={handleCancel}>CANCEL </button>
                     <button className="post-button" type="submit">POST</button>&nbsp;
                 </DialogActions>
             </form>

@@ -1,15 +1,3 @@
-.whole-recommended-section{
-    margin:50px 50px;
-    margin-left:200px;
-}
-.rec-group {
-   /* display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr; */
-  display :flex;
-  flex-wrap: wrap;
-  gap:30px;
-}
-
 .rec-each-card {
   border-radius: 8px;
   box-shadow: 0 4px 10px rgb(0, 0, 0, 0.1);
@@ -57,4 +45,3 @@
 .rec-each-button:hover {
   background-color: #d93652;
 }
-

@@ -1,18 +1,14 @@
-import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useContext } from "react";
 import { MovieContext } from '../globalcontext/MovieContextComponent';
 import { useNavigate } from "react-router-dom";
 import './theatres.css';
-export default function TheatresList() {
-    // pass MovieId as a prop
-    const { currentDate, selectedLocation, currentMovie, currentShow, setCurrentShow, setCurrentTheatre } = useContext(MovieContext);
-    const { movieId } = useParams();
+export default function TheatresList({movieId}) {
+    const { currentDate, selectedLocation } = useContext(MovieContext);
     const navigate = useNavigate();
     const { isPending, error, data: filteredTheatres } = useQuery({
         queryKey: ['theatres', selectedLocation, movieId],
         queryFn: async () => {
-            console.log("Current Location: " + selectedLocation + "Current Movie " + movieId);
             const res = await fetch(`http://localhost:5001/theatres?location=${selectedLocation.toLowerCase()}`);
             const allTheatres = await res.json();
 
@@ -24,12 +20,8 @@ export default function TheatresList() {
 
     if (isPending) return <p>Loading...</p>;
     if (error) return <p>Error: {error.message}</p>;
-    const handleClick = async (theatre, show) => {
-        await setCurrentTheatre(theatre);
-        await setCurrentShow(show);
-        navigate(`/movies/${currentMovie.id}/theatres/${theatre.theatre_id}/shows/${show.id}`);
-        console.log("Selected date "+currentDate);
-        //remove all debug logs
+    const handleClick = (theatre, show) => {
+        navigate(`/movies/${movieId}/movie-details/${theatre.theatre_id}/shows/${show.id}`);
     }
     return (
         <div>
